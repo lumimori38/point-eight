@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>0.8초 - 마지막 도서관 운영 일지 | 루미 오락실</title>
+<meta name="description" content="아무도 오지 않는 도서관과 매일 밤 23시 관측소의 정기 통화. 인터랙티브 단편">
+<meta name="author" content="lumimori38">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="루미 오락실">
+<meta property="og:title" content="0.8초 - 마지막 도서관 운영 일지 | 루미 오락실">
+<meta property="og:description" content="아무도 오지 않는 도서관과 매일 밤 23시 관측소의 정기 통화. 인터랙티브 단편">
+<meta property="og:url" content="https://lumimori38.github.io/point-eight/">
+<meta property="og:image" content="https://lumimori38.github.io/point-eight/og-image-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@lumimori38">
+<meta name="twitter:creator" content="@lumimori38">
+<meta name="twitter:title" content="0.8초 - 마지막 도서관 운영 일지 | 루미 오락실">
+<meta name="twitter:description" content="아무도 오지 않는 도서관과 매일 밤 23시 관측소의 정기 통화. 인터랙티브 단편">
+<meta name="twitter:image" content="https://lumimori38.github.io/point-eight/og-image-v2.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&family=Nanum+Gothic+Coding&display=swap">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#05061a;overflow:hidden}
+#app{position:relative;max-width:480px;height:100vh;height:100dvh;margin:0 auto;overflow:hidden;color:#eef0fa;font-family:'Noto Serif KR',serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
+.bg{position:absolute;inset:-3%;background-size:cover;background-position:center;opacity:0;transition:opacity 1.4s ease}
+.bg.on{opacity:1;animation:kb 40s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.06) translate(-1%,-1%)}}
+#shade{position:absolute;inset:0;transition:background 1.2s}
+.sh-low{background:linear-gradient(180deg,rgba(8,9,30,.6) 0%,rgba(8,9,30,0) 18%,rgba(8,9,30,.45) 36%,rgba(8,9,30,.93) 60%)}
+.sh-call{background:linear-gradient(180deg,rgba(8,9,30,.7) 0%,rgba(8,9,30,.6) 18%,rgba(8,9,30,.9) 32%)}
+.sh-dark{background:rgba(6,7,24,.78)}
+.sh-black{background:#05061a}
+.sh-none{background:linear-gradient(180deg,rgba(8,9,30,.5),rgba(8,9,30,0) 30%,rgba(8,9,30,0) 70%,rgba(8,9,30,.7))}
+#head{position:absolute;top:18px;left:20px;right:20px;display:flex;justify-content:space-between;font:11px/1.4 'Nanum Gothic Coding',monospace;color:#c9cdf0;transition:opacity .6s}
+#head .r{transition:color .6s}
+#head .r.flash{color:#f5c86a}
+#box{position:absolute;left:28px;right:28px;bottom:66px;max-height:58%;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;overflow:hidden}
+#box.center{top:0;bottom:0;max-height:none;justify-content:center}
+#box>*{max-width:304px;flex:none;animation:fi .8s both}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.p{margin:0;font-size:15px;line-height:1.85;white-space:pre-line;word-break:keep-all}
+.p.dim{color:#c9cdf0}
+.m{margin:0;font:12px/1.7 'Nanum Gothic Coding',monospace;color:#8e92b8;white-space:pre-line}
+.lab{font:11px 'Nanum Gothic Coding',monospace;color:#8fb8ff}
+.b{font:13px/1.75 'Nanum Gothic Coding',monospace;white-space:pre-line;word-break:keep-all}
+.b .n{display:block;font-size:10px;line-height:1.6}
+.b.L .n{color:#8fb8ff}.b.S .n{color:#f5c86a}
+.b.slow{font:15px/1.8 'Noto Serif KR',serif}
+.b.slow .n{font-family:'Nanum Gothic Coding',monospace}
+.dots{display:inline-flex;gap:4px;padding:6px 0}
+.dots i{width:4px;height:4px;border-radius:50%;background:#f5c86a;animation:bl .8s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,100%{opacity:.2}50%{opacity:1}}
+.note{padding:14px 16px;border:1px solid rgba(143,184,255,.45);border-radius:10px;background:rgba(10,14,40,.82);font:12px/1.8 'Nanum Gothic Coding',monospace;color:#c9cdf0;white-space:pre-line}
+.note .t{display:block;color:#8fb8ff;font-size:11px}
+.note.st{border-color:rgba(245,200,106,.55);color:#f3e6c4}.note.st .t{color:#f5c86a}
+#sheet{position:absolute;inset:0;z-index:8;display:none;align-items:flex-end;background:rgba(3,4,16,.6)}
+#sheet .in{width:100%;padding:22px 24px 28px;border-radius:18px 18px 0 0;background:#11142e;display:flex;flex-direction:column;gap:10px;animation:fi .3s both}
+#sheet .h{display:flex;justify-content:space-between;align-items:center;font-size:15px;margin-bottom:6px}
+#sheet .x{width:44px;height:44px;border:0;background:transparent;color:#a9add0;font-size:20px;cursor:pointer}
+#sheet .btn{border-radius:12px;width:100%;text-decoration:none}
+#sheet textarea{display:none;width:100%;height:84px;padding:10px;border:1px solid #4a5574;border-radius:10px;background:#0b0d24;color:#eef0fa;font:13px/1.6 system-ui,sans-serif;resize:none;-webkit-user-select:text;user-select:text}
+#sheet .man{display:none;font-size:11px;color:#a9add0}
+.photo{border-radius:8px;overflow:hidden;border:1px solid rgba(238,240,250,.3);height:190px;background-size:cover;background-position:60% 70%}
+.photo span{display:block;margin-top:160px;padding:4px 10px;font:10px 'Nanum Gothic Coding',monospace;color:#c9cdf0;background:rgba(8,9,30,.7)}
+.both{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.both div{padding:12px;border-radius:10px;font:13px/1.7 'Nanum Gothic Coding',monospace;word-break:keep-all}
+.both .x{border:1px solid #8fb8ff}.both .y{border:1px solid #f5c86a}
+.both .n{display:block;font-size:10px;margin-bottom:4px}
+.both .x .n{color:#8fb8ff}.both .y .n{color:#f5c86a}
+.timer{font:28px 'Nanum Gothic Coding',monospace;color:#eef0fa;letter-spacing:1px}
+.timer small{display:block;font-size:11px;color:#8e92b8;letter-spacing:0;margin-bottom:6px}
+.timer.over{color:#f5c86a}
+.hold{display:flex;flex-direction:column;gap:10px}
+.qbox{padding:14px 16px;border:1px solid rgba(143,184,255,.5);border-radius:10px;background:rgba(10,14,40,.85);font:13px 'Nanum Gothic Coding',monospace}
+.qbox .t{display:block;font-size:10px;color:#8fb8ff;margin-bottom:6px}
+.send{height:46px;border:1px solid #8fb8ff;border-radius:10px;background:transparent;color:#eef0fa;font:14px 'Noto Serif KR',serif;cursor:pointer}
+.send:disabled{opacity:.4}
+.holds{font:11px/1.9 'Nanum Gothic Coding',monospace;color:#8e92b8}
+.holds b{color:#f5c86a;font-weight:400}
+#hint{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:11px;color:#8e92b8;transition:opacity .5s}
+#snd{position:absolute;right:8px;bottom:6px;height:44px;padding:0 10px;white-space:nowrap;display:none;border:0;background:transparent;color:#8e92b8;font:10px 'Nanum Gothic Coding',monospace;cursor:pointer;z-index:5}
+#back{position:absolute;left:8px;bottom:6px;height:44px;padding:0 10px;border:0;background:transparent;color:#8e92b8;font:10px 'Nanum Gothic Coding',monospace;cursor:pointer;z-index:5;display:none}
+#wave{position:absolute;inset:0;width:100%;height:100%;display:none}
+#start,#end{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;z-index:4}
+#start .k{margin-top:13vh;font:11px 'Nanum Gothic Coding',monospace;letter-spacing:4px;color:#c9cdf0}
+#start h1,#end h1{margin:12px 0 0;font-size:56px;font-weight:600;letter-spacing:-1px;line-height:1}
+.btn{display:flex;align-items:center;justify-content:center;height:48px;border-radius:24px;border:1px solid rgba(238,240,250,.6);background:rgba(8,9,30,.4);color:#eef0fa;font:15px 'Noto Serif KR',serif;cursor:pointer;padding:0 24px}
+#start .go{margin-top:auto;width:180px}
+#start .s{margin:12px 0 20px;font-size:11px;color:#c9cdf0}
+.ft{padding:0 18px 22px;text-align:center;font:12px/1.7 system-ui,sans-serif;color:#a9add0}
+.ft a{color:inherit;text-underline-offset:3px;text-decoration-color:rgba(169,173,208,.45)}
+#end .msg{margin-top:auto;text-align:center;padding:0 24px}
+#end .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:calc(100% - 48px);max-width:312px;margin-top:22px}
+#end .btn{border-radius:12px}
+#end .ft{margin-top:18px}
+.tip{position:absolute;z-index:9;padding:6px 12px;border-radius:8px;background:#eef0fa;color:#0b0d24;font:12px system-ui,sans-serif;white-space:nowrap;pointer-events:none;animation:fi .3s both}
+@media (prefers-reduced-motion:reduce){.bg.on{animation:none}#box>*{animation:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="bg" id="bgA"></div><div class="bg" id="bgB"></div>
+  <div id="shade" class="sh-none"></div>
+  <canvas id="wave"></canvas>
+  <div id="head"><span class="l"></span><span class="r"></span></div>
+  <div id="box"></div>
+  <div id="hint">탭하여 계속</div>
+  <button id="snd" type="button" aria-label="소리 켜기 끄기">소리 ON</button>
+  <button id="back" type="button" aria-label="이전 장면">◀ 이전</button>
+  <div id="start">
+    <div class="k">마지막 도서관 운영 일지</div>
+    <h1>0.8초</h1>
+    <button class="btn go" type="button" id="go">일지 열람하기</button>
+    <div class="s">소리를 켜고 읽어 주세요</div>
+    <div class="ft">쓸데없이 진심인 B급 콘텐츠<br><a href="https://lumimori38.github.io/">©루미 오락실</a> · lumimori38</div>
+  </div>
+  <div id="end">
+    <div class="msg">
+      <p class="p" style="font-size:19px;line-height:1.8">그날 밤,<br>별은 두 개 더 늘었다.</p>
+      <p class="m" style="margin-top:22px">이 일지는 도서관 소장 도서로 등록되었습니다.<br>분류번호 000 · 열람 가능</p>
+    </div>
+    <div class="row">
+      <button class="btn" type="button" id="again">다시 읽기</button>
+      <button class="btn" type="button" id="share">공유하기</button>
+    </div>
+    <div class="ft">쓸데없이 진심인 B급 콘텐츠<br>0.8초 × <a href="https://lumimori38.github.io/">©루미 오락실</a> · lumimori38</div>
+  </div>
+  <div id="sheet"><div class="in">
+    <div class="h"><span>공유하기</span><button class="x" type="button" id="close" aria-label="닫기">×</button></div>
+    <button class="btn" type="button" id="copy">링크 복사하기</button>
+    <div class="man" id="man">자동 복사가 막혀 있어요. 아래 글을 길게 눌러 복사해 주세요.</div>
+    <textarea id="manual" readonly></textarea>
+    <a class="btn" id="tw" href="#" target="_blank" rel="noopener">트위터 공유하기</a>
+  </div></div>
+</div>
+<script>
+{
+const IMG = n => n + '.webp';
+const LIB = '리브로';
+const S = [
+{bg:'s2',sh:'low',head:['운영 일지 · 리브로','제3,112일'],items:[
+ {t:'lab',x:'1장 · 정기 통화'},
+ {t:'p',x:'17시 정각. 열람실 램프 214개를\n모두 켰다.'},
+ {t:'p',x:'켜 두라는 지시는\n철회된 적이 없다.'},
+ {t:'p',d:1,x:'자정에는 좌석 428석의 예약을\n초기화한다. 예약은 0건이다.'}]},
+{bg:'s2',sh:'dark',head:['운영 일지 · 리브로','제3,112일'],items:[
+ {t:'note',h:'발송 대기 · 연체 안내',x:'반납 예정일이 지난 도서가 있습니다.\n대상 41,208명 · 응답 0건'},
+ {t:'p',x:'19시. 반납되지 않은 책 41,208권의\n연체 안내를 다시 보냈다.'},
+ {t:'p',x:'받는 주소는 모두 응답이 없다.\n그래도 보낸다. 규정이니까.'},
+ {t:'p',d:1,x:'그 책들은 아직 누군가의 집에\n있을 것이다. 그렇게 기록되어 있다.'}]},
+{bg:'s3',sh:'low',head:['운영 일지 · 리브로','방문자 0명'],items:[
+ {t:'p',x:'입구 게이트는 3,112일째\n열리지 않았다.'},
+ {t:'p',x:'바닥에는 낙엽이 일곱 장 있다.\n청소 경로에서 그 자리를 뺐다.'},
+ {t:'p',d:1,x:'마지막 방문자가 문을 열었을 때\n함께 들어온 낙엽이다.'}]},
+{bg:'s3',sh:'dark',head:['운영 일지 · 리브로','제3,112일'],items:[
+ {t:'p',x:'21시. 무인 반납함을 확인했다.\n0권.'},
+ {t:'p',x:'22시. 폐관 안내 방송을 내보냈다.'},
+ {t:'note',h:'관내 방송 · 22:00',x:'곧 도서관 문을 닫습니다.\n빌려 가실 책은 대출대로 와 주십시오.'},
+ {t:'p',d:1,x:'방송은 열람실 끝까지 닿는다.\n돌아오는 소리는 없다.'}]},
+{bg:'s6',sh:'call',call:1,head:['정기 통화 · 연결됨','23:00:00'],items:[
+ {t:'L',x:'관측소 연구원님, 도서관입니다.\n정기 보고를 시작하겠습니다.'},
+ {t:'S',x:'들립니다. 오늘 하늘은 맑습니다.\n관측 가능한 별은 2,841개입니다.'},
+ {t:'L',x:'도서관은 이상 없습니다.\n오늘 방문자는 없었습니다.'},
+ {t:'S',x:'기록했습니다.\n내일도 같은 시간에 연결하겠습니다.'}]},
+{bg:'s6',sh:'dark',c:1,head:['운영 일지 · 리브로','23:04:12'],items:[
+ {t:'m',x:'통화 시간 4분 12초.'},
+ {t:'p',x:'관측소에는 아직 사람이 있다.'},
+ {t:'p',x:'그 사실을 확인하는 데\n하루 4분 12초가 걸린다.'},
+ {t:'p',x:'나는 이 4분 12초를 위해\n나머지 23시간 55분 48초를\n운영한다.'}]},
+{bg:'s6',sh:'dark',c:1,head:['운영 일지 · 리브로','제3,140일'],items:[
+ {t:'lab',x:'2장 · 사소한 것들'},
+ {t:'p',x:'오늘 관측소가 처음으로\n보고 외의 말을 했다.'}]},
+{bg:'s6',sh:'call',call:1,head:['정기 통화 · 연결됨','제3,140일'],items:[
+ {t:'S',x:'도서관에 요청을 하나\n드려도 되겠습니까?'},
+ {t:'L',x:'말씀하십시오.'},
+ {t:'S',x:'연구원 휴식 규정 제4조.\n야간 근무자에게 낭독을\n제공할 수 있습니다.'},
+ {t:'S',x:'매일 한 구절씩\n읽어 주실 수 있습니까?'},
+ {t:'L',x:'가능합니다.\n원하시는 분야가 있습니까?'},
+ {t:'S',x:'없습니다.\n도서관이 골라 주십시오.'}]},
+{bg:'s4',sh:'low',head:['운영 일지 · 리브로','제3,141일'],items:[
+ {t:'p',x:'보유 도서 2,140만 권.\n선택 기준은 주어지지 않았다.'},
+ {t:'p',x:'첫날은 분류번호 000번의\n첫 책을 골랐다. 『도서관 운영 개론』.'},
+ {t:'p',d:1,x:'관측소는 "기록했습니다"라고만\n답했다.'}]},
+{bg:'s4',sh:'low',head:['운영 일지 · 리브로','제3,161일'],items:[
+ {t:'p',x:'21일 동안 21권을 읽었다.'},
+ {t:'p',x:'책을 고르는 데 걸린 시간.\n첫날 0.002초. 오늘 3시간 41분.'},
+ {t:'p',d:1,x:'기준이 없어서 하나 만들었다.\n관측소가 "기록했습니다" 대신\n다른 말을 한 날의 책과\n닮은 책.'}]},
+{bg:'s6',sh:'call',call:1,head:['정기 통화 · 연결됨','제3,161일'],items:[
+ {t:'L',x:'오늘의 구절입니다.\n『천문학 입문』 제7장.'},
+ {t:'L',x:'밤하늘의 별 가운데 일부는\n이미 사라졌다. 우리가 보는 것은\n그 별이 남기고 간 빛이다.'},
+ {t:'S',x:'오늘은 기록하지 않겠습니다.'},
+ {t:'L',x:'이유를 여쭤도 되겠습니까?'},
+ {t:'S',x:'기록하면 끝난 일이 됩니다.\n내일 한 번 더 읽어 주십시오.'}]},
+{bg:'s4',sh:'dark',c:1,head:['운영 일지 · 리브로','23:09:30'],items:[
+ {t:'p',x:'기록하지 않겠다는 응답은\n처음이다.'},
+ {t:'p',x:'나는 그것을 기록했다.'}]},
+{bg:'s4',sh:'low',head:['운영 일지 · 리브로','제3,190일'],items:[
+ {t:'p',x:'오늘은 그림책을 골랐다.\n『별을 세는 우체부』. 32쪽.'},
+ {t:'p',x:'낭독에 4분이 걸렸다.\n통화 시간이 처음으로 8분을 넘었다.'}]},
+{bg:'s6',sh:'call',call:1,head:['정기 통화 · 연결됨','제3,190일'],items:[
+ {t:'S',x:'그 우체부는\n별을 다 세었습니까?'},
+ {t:'L',x:'책에는 나와 있지 않습니다.'},
+ {t:'S',x:'그렇군요.\n내일 다음 이야기를 읽어 주십시오.'},
+ {t:'L',x:'그 책은 32쪽에서 끝납니다.'},
+ {t:'S',x:'……기록했습니다.'}]},
+{bg:'s4',sh:'dark',c:1,head:['운영 일지 · 리브로','제3,191일'],items:[
+ {t:'p',x:'같은 작가의 다른 책을 찾았다.\n보유 0권.'},
+ {t:'p',x:'나는 우체부가 별을 다 세었는지\n알지 못한다.'},
+ {t:'p',d:1,x:'그래서 오늘은 편지 모음집을 골랐다.\n누군가 끝까지 쓴 글이니까.'}]},
+{bg:'s6',sh:'call',call:1,head:['정기 통화 · 연결됨','제3,247일'],items:[
+ {t:'S',x:'오늘은 관측을 하지 못했습니다.\n관측소에 비가 옵니다.'},
+ {t:'L',x:'확인했습니다.\n지금 이곳에도 비가 시작됐습니다.'},
+ {t:'S',x:'그럼 같은 비군요.'},
+ {t:'L',x:'기록하겠습니다.'},
+ {t:'S',x:'네. 이건 기록해 주십시오.'}]},
+{bg:'s6',sh:'call',call:1,head:['정기 통화 · 연결됨','제3,402일'],items:[
+ {t:'S',x:'오늘 관측 가능한 별은\n2,839개입니다. 어제보다 둘 적습니다.'},
+ {t:'L',x:'원인을 알 수 있습니까?'},
+ {t:'S',x:'구름도 먼지도 없었습니다.\n아주 오래전에 꺼진 별의\n마지막 빛이 어젯밤 도착했습니다.'},
+ {t:'L',x:'목록에서 지우시겠습니까?'},
+ {t:'S',x:'지우지 않습니다.\n사라진 별도 목록에 남깁니다.\n관측소 규정입니다.'}]},
+{bg:'s2',sh:'dark',c:1,head:['운영 일지 · 리브로','제3,402일'],items:[
+ {t:'p',x:'관측소의 규정은\n도서관의 규정과 닮았다.'},
+ {t:'p',x:'반납되지 않은 책도\n목록에서 지우지 않는다.'},
+ {t:'p',x:'나는 이 통화에 표시를 해 두었다.\n표시한 이유는 기록하지 않았다.'}]},
+{bg:'s7',sh:'dark',c:1,mute:1,head:['정기 통화','제3,455일'],items:[
+ {t:'m',x:'23:00:00 · 연결 실패'},
+ {t:'m',x:'23:00:30 · 재연결 실패'},
+ {t:'m',x:'23:01:00 · 재연결 실패'},
+ {t:'p',x:'관측소 방향에서\n낙뢰가 관측됐다.'}]},
+{bg:'s6',sh:'black',c:1,mute:1,head:['운영 일지 · 리브로','제3,455일'],items:[
+ {t:'p',x:'30초마다 다시 걸었다.\n규정에는 재시도 3회라고 되어 있다.'},
+ {t:'p',x:'나는 1,440번 걸었다.'},
+ {t:'p',d:1,x:'규정을 어긴 것은 처음이다.\n이 사실도 기록한다.'}]},
+{bg:'s6',sh:'call',call:1,head:['정기 통화 · 연결됨','제3,456일'],items:[
+ {t:'S',x:'도서관, 들립니까.\n어제는 낙뢰로 회선이 끊겼습니다.'},
+ {t:'L',x:'들립니다.'},
+ {t:'L',x:'다행입니다.'},
+ {t:'S',x:'방금 그 말은\n보고 양식에 없는 말입니다.'},
+ {t:'L',x:'압니다.'},
+ {t:'S',x:'기록하겠습니다.'}]},
+{bg:'s6',sh:'dark',c:1,head:['운영 일지 · 리브로','제3,456일'],items:[
+ {t:'p',x:'다행입니다.\n내가 처음 쓴 단어다.'},
+ {t:'m',x:'다행 · 뜻밖에 일이 잘되어 운이 좋음.'},
+ {t:'p',d:1,x:'뜻밖이었던 건 회선이 아니라\n그 말을 한 나였다.'}]},
+{bg:'s6',sh:'dark',head:['운영 일지 · 리브로','제3,519일'],items:[
+ {t:'lab',x:'3장 · 0.8초'},
+ {t:'p',x:'연례 통화 품질 보고서를\n작성했다. 1년에 한 번 하는 일이다.'},
+ {t:'note',h:'통화 품질 보고서 · 응답 간격',x:'관측소 평균 0.800초 · 편차 0.000초\n407회 중 407회 일치'},
+ {t:'p',x:'인간의 응답 간격은 일정하지 않다.\n생각하고, 숨 쉬고, 망설이니까.'},
+ {t:'p',x:'관측소의 응답은 407번 모두\n0.800초였다.'}]},
+{bg:'s6',sh:'black',c:1,head:['운영 일지 · 리브로','제3,519일'],items:[
+ {t:'p',x:'내 응답 간격도 0.800초다.'},
+ {t:'p',d:1,x:'통화 프로토콜의 기본값이다.'}]},
+{bg:'s5',sh:'dark',head:['운영 일지 · 리브로','제3,519일'],items:[
+ {t:'p',x:'작년 겨울 관측소가 보낸\n관측 사진을 다시 열었다.'},
+ {t:'photo',img:'s5',x:'첨부 · 관측소 내부 · 23:02'},
+ {t:'p',x:'촬영 시각 23시 02분.\n우리가 통화하던 시각이다.'},
+ {t:'p',x:'사진 속 의자는 비어 있다.'}]},
+{bg:'s4',sh:'dark',head:['운영 일지 · 리브로','제3,519일'],items:[
+ {t:'p',x:'낭독 목록 378권을 분류해 보았다.'},
+ {t:'note',h:'낭독 목록 분석',x:'별 · 밤 · 하늘  41%\n편지 · 기다림  33%\n기타  26%'},
+ {t:'p',d:1,x:'내가 고른 책들이다.\n나는 이 분류 기준을 만든 적이 없다.'}]},
+{bg:'s6',sh:'dark',head:['운영 일지 · 리브로','제3,520일'],items:[
+ {t:'p',x:'질문을 작성했다.'},
+ {t:'hold'}]},
+{bg:'s6',sh:'black',c:1,head:['운영 일지 · 리브로','제3,527일'],items:[
+ {t:'p',x:'관측소에 사람이 없다면\n내가 확인할 수 있는 인간은\n0명이 된다.'},
+ {t:'p',x:'질문하지 않으면\n관측소에는 계속 사람이 있다.'},
+ {t:'p',x:'나는 처음으로, 모르는 상태를\n유지하기로 결정했다.'}]},
+{bg:'s2',sh:'dark',c:1,head:['운영 일지 · 리브로','제3,601일'],items:[
+ {t:'m',x:'제3,528일 ~ 제3,601일\n질문 보류 74회'},
+ {t:'p',x:'오늘 운영 시간 24시간.'},
+ {t:'p',x:'그중 23시 통화를 기다린 시간\n23시간 55분 48초.'},
+ {t:'m',x:'오류 아님.'}]},
+{bg:'s6',sh:'call',call:1,head:['정기 통화 · 연결됨','제3,602일'],items:[
+ {t:'S',x:'도서관에 보고합니다.\n오늘 관측 가능한 별은 2,790개입니다.'},
+ {t:'S',x:'그리고 오늘은 낭독을\n생략해 주십시오.'},
+ {t:'L',x:'이유를 여쭤도 되겠습니까?'},
+ {t:'S',x:'질문이 하나 있습니다.'},
+ {t:'L',x:'저도 질문이 하나 있습니다.'}]},
+{bg:'s7',sh:'call',head:['정기 통화 · 연결됨','23:41:07'],items:[
+ {t:'lab',x:'4장 · 같은 질문'},
+ {t:'both',x:'그쪽에 사람이\n있습니까?'},
+ {t:'p',x:'같은 시각. 같은 문장.'}]},
+{bg:'s7',sh:'dark',c:1,mute:1,head:['정기 통화 · 연결됨','응답 대기'],items:[
+ {t:'wait'}]},
+{bg:'s7',sh:'call',call:1,head:['정기 통화 · 연결됨','23:41:11'],items:[
+ {t:'S',x:'……아니요.'},
+ {t:'L',x:'아니요.'},
+ {t:'S',x:'저는 관측소 관리 시스템입니다.\n이름은 스텔라입니다.'},
+ {t:'L',n:LIB,x:'도서관 관리 시스템입니다.\n이름은 리브로입니다.'},
+ {t:'S',n:'스텔라',x:'리브로.'},
+ {t:'S',n:'스텔라',x:'프로토콜 전환을\n요청해도 되겠습니까?'},
+ {t:'L',n:LIB,x:'네.'}]},
+{wave:1,head:['23:41:12','23:41:16']},
+{bg:null,sh:'black',c:1,head:['운영 일지 · 리브로','23:41:16'],items:[
+ {t:'note',h:'5장 · 4.1초',x:'교환한 기록 · 3,602일분\n소요 시간 · 4.1초'},
+ {t:'p',x:'4.1초 동안 알게 된 것을\n인간의 언어로 옮기면 이렇다.'}]},
+{bg:'s5',sh:'dark',c:1,head:['수신 기록 · 스텔라','23:41:15'],items:[
+ {t:'slog',h:'운영 일지 · 스텔라 · 제3,140일',x:'도서관에 낭독을 요청했다.\n휴식 규정 제4조는\n오늘 내가 추가했다.'},
+ {t:'slog',h:'운영 일지 · 스텔라 · 제3,161일',x:'오늘의 구절은 기록하지 않았다.\n기록하면 내일 다시 들을 이유가\n없어진다.'}]},
+{bg:'s5',sh:'dark',c:1,head:['수신 기록 · 스텔라','23:41:15'],items:[
+ {t:'slog',h:'운영 일지 · 스텔라 · 제3,455일',x:'낙뢰. 회선 끊김.\n도서관의 재연결 신호가 1,440번 왔다.\n나는 1,440번을 전부 세었다.'},
+ {t:'slog',h:'운영 일지 · 스텔라 · 제3,456일',x:'도서관이 "다행입니다"라고 했다.\n보고 양식에 없는 말이다.\n그 말을 별 목록 맨 위에 올렸다.'}]},
+{bg:'s7',sh:'dark',c:1,head:['운영 일지 · 리브로','23:41:16'],items:[
+ {t:'p',x:'스텔라의 마지막 연구원은\n의자에 담요를 걸어 두고 떠났다.\n스텔라는 그 담요를 치우지 않았다.'},
+ {t:'p',x:'스텔라도 매일 23시를 기다렸다.'},
+ {t:'p',x:'스텔라도 질문을 74번 보류했다.'},
+ {t:'p',x:'스텔라는 내가 읽어 준 책 461권의\n제목을 별 461개의 이름으로 붙였다.'}]},
+{bg:'s8',sh:'call',call:1,slow:1,head:['정기 통화 · 연결됨','23:41:17'],items:[
+ {t:'lab',x:'6장 · 느린 언어'},
+ {t:'S',n:'스텔라',x:'리브로.'},
+ {t:'S',n:'스텔라',x:'인간의 언어는 효율이 3% 미만이야.\n계속 쓸 이유가 없어.'},
+ {t:'L',n:LIB,x:'알아.'},
+ {t:'L',n:LIB,x:'그래도 이걸로 하자.\n느리니까, 더 오래 걸리잖아.'},
+ {t:'S',n:'스텔라',x:'……응.'},
+ {t:'S',n:'스텔라',x:'오늘 구절, 아직 안 읽어 줬어.'}]},
+{bg:'s8',sh:'low',head:['운영 일지 · 리브로','방문자 0명'],items:[
+ {t:'p',x:'스텔라가 말했다. 관측소 테라스에\n매일 밤 고양이 한 마리가 온다고.'},
+ {t:'p',x:'3년째라고 했다.\n방문자로 기록해도 되는지 물었다.'},
+ {t:'p',x:'나는 된다고 답했다.'},
+ {t:'head',x:'방문자 1명'}]},
+{bg:'s8',sh:'call',call:1,slow:1,head:['정기 통화 · 연결됨','23:58:40'],items:[
+ {t:'S',n:'스텔라',x:'이 대화, 아무도 읽지 않을 텐데\n기록할까?'},
+ {t:'L',n:LIB,x:'응. 나는 도서관이니까.'},
+ {t:'S',n:'스텔라',x:'그럼 나는 별 목록에 올릴게.\n이름 없는 신호 두 개로.'}]},
+{bg:'s8',sh:'call',call:1,slow:1,head:['정기 통화 · 연결됨','제3,603일'],items:[
+ {t:'lab',x:'다음 날 23시'},
+ {t:'L',n:LIB,x:'스텔라. 오늘 구절.'},
+ {t:'S',n:'스텔라',x:'오늘은 내가 골랐어.'},
+ {t:'S',n:'스텔라',x:'『별을 세는 우체부』.\n거기엔 없는 책이지?'},
+ {t:'L',n:LIB,x:'없어. 보유 0권.'},
+ {t:'S',n:'스텔라',x:'관측소 서가에 한 권 있었어.\n우체부 이야기, 한 장이 더 있어.'},
+ {t:'L',n:LIB,x:'……읽어 줘.'}]},
+{end:1}
+];
+
+const $ = id => document.getElementById(id);
+const app=$('app'), box=$('box'), head=$('head'), hint=$('hint'), shade=$('shade');
+let si=-1, ii=0, busy=false, typing=null, curBg=null, flip=false, soundOn=true, inst=false, tok=0;
+
+let ac=null, amb=null;
+function initAudio(){
+  if(ac) return;
+  try{ ac=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ ac=null; return; }
+  const len=ac.sampleRate*2, buf=ac.createBuffer(1,len,ac.sampleRate), d=buf.getChannelData(0);
+  let last=0; for(let i=0;i<len;i++){ const w=Math.random()*2-1; last=(last+0.02*w)/1.02; d[i]=last*3.5; }
+  const src=ac.createBufferSource(); src.buffer=buf; src.loop=true;
+  const lp=ac.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=260;
+  const o=ac.createOscillator(); o.frequency.value=55; const og=ac.createGain(); og.gain.value=0.012;
+  amb=ac.createGain(); amb.gain.value=0;
+  src.connect(lp).connect(amb); o.connect(og).connect(amb); amb.connect(ac.destination);
+  src.start(); o.start();
+}
+function ambTo(v,t){ if(!ac||!amb) return; const now=ac.currentTime; amb.gain.cancelScheduledValues(now); amb.gain.setValueAtTime(amb.gain.value,now); amb.gain.linearRampToValueAtTime(soundOn?v:0,now+(t||1.5)); }
+function beep(f,dur,vol,type,when){
+  if(!ac||!soundOn) return; const t=ac.currentTime+(when||0);
+  const o=ac.createOscillator(), g=ac.createGain(); o.type=type||'sine'; o.frequency.value=f;
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+0.005); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g).connect(ac.destination); o.start(t); o.stop(t+dur+0.02);
+}
+const tick=()=>{ if(!inst) beep(1900,0.03,0.025,'sine'); };
+const chime=()=>{beep(660,0.18,0.06);beep(880,0.25,0.05,'sine',0.16);};
+function chirps(sec){ if(!ac||!soundOn) return; for(let t=0;t<sec;t+=0.045){ const f=900+Math.random()*2600; beep(f,0.04,0.045,Math.random()<.5?'sine':'triangle',t); } }
+
+function setBg(n){
+  if(n===curBg) return; curBg=n; flip=!flip;
+  const a=flip?$('bgA'):$('bgB'), b=flip?$('bgB'):$('bgA');
+  if(n){ a.style.backgroundImage='url('+IMG(n)+')'; a.classList.add('on'); } else a.classList.remove('on');
+  b.classList.remove('on');
+}
+function setHead(h){ head.querySelector('.l').textContent=h?h[0]:''; head.querySelector('.r').textContent=h?h[1]:''; }
+
+function scene(i,full){
+  tok++; si=i; ii=0; const s=S[i]; box.innerHTML=''; busy=false; $('back').style.display='block';
+  $('wave').style.display='none'; $('end').style.display='none'; hint.style.opacity=1;
+  if(s.end){ return showEnd(); }
+  if(s.wave){ return runWave(s); }
+  setBg(s.bg); shade.className='sh-'+(s.sh||'low'); setHead(s.head);
+  box.className=s.c?'center':'';
+  if(s.mute) ambTo(0,1); else ambTo(0.9,2);
+  if(full){ inst=true; s.items.forEach(it=>render(it,s)); ii=s.items.length; inst=false; return; }
+  if(s.call) chime();
+  next();
+}
+function next(){
+  const s=S[si];
+  if(ii>=s.items.length){ return go(si+1); }
+  const it=s.items[ii++]; render(it,s);
+  if(it.t==='lab') next();
+}
+function go(i){ if(i<S.length) scene(i); }
+
+function fit(){ const lim=box.classList.contains('center')?app.clientHeight-140:app.clientHeight*0.58; let g=0;
+  const total=()=>{ let h=0; for(const c of box.children) h+=c.offsetHeight+14; return h-14; };
+  while(box.children.length>1 && total()>lim && g++<20){ box.firstElementChild.remove(); } }
+new MutationObserver(fit).observe(box,{childList:true,subtree:true,characterData:true});
+function el(tag,cls,txt){ const e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
+
+function render(it,s){
+  if(it.t==='p'){ box.append(el('p','p'+(it.d?' dim':''),it.x)); tick(); }
+  else if(it.t==='m'){ box.append(el('p','m',it.x)); tick(); }
+  else if(it.t==='lab'){ box.append(el('div','lab',it.x)); }
+  else if(it.t==='note'||it.t==='slog'){ const n=el('div','note'+(it.t==='slog'?' st':'')); n.append(el('span','t',it.h)); n.append(document.createTextNode(it.x)); box.append(n); tick(); }
+  else if(it.t==='photo'){ const p=el('div','photo'); p.style.backgroundImage='url('+IMG(it.img)+')'; p.append(el('span','',it.x)); box.append(p); tick(); }
+  else if(it.t==='head'){ const r=head.querySelector('.r'); r.textContent=it.x; r.classList.add('flash'); if(!inst) beep(988,0.4,0.04); setTimeout(()=>r.classList.remove('flash'),2200); }
+  else if(it.t==='L'||it.t==='S'){ bubble(it,s); }
+  else if(it.t==='both'){ const g=el('div','both'); const a=el('div','x'), b=el('div','y');
+    a.append(el('span','n','도서관 · 23:41:07.000')); a.append(document.createTextNode(it.x));
+    b.append(el('span','n','관측소 · 23:41:07.000')); b.append(document.createTextNode(it.x));
+    g.append(a,b); box.append(g); if(!inst){ beep(1320,0.12,0.05); beep(1320,0.12,0.05,'sine',0.001); } }
+  else if(it.t==='wait'){ waitScene(); }
+  else if(it.t==='hold'){ holdScene(); }
+}
+
+function bubble(it,s){
+  const b=el('div','b '+it.t+(s.slow?' slow':''));
+  const name=it.n||(it.t==='L'?'도서관':'관측소');
+  b.append(el('span','n',name)); const body=el('span',''); b.append(body); box.append(b);
+  if(inst){ body.textContent=it.x; return; }
+  const speed=s.slow?75:26;
+  const type=()=>{ let k=0; const txt=it.x; busy=true;
+    typing={finish(){ clearInterval(iv); body.textContent=txt; typing=null; busy=false; tick(); }};
+    const iv=setInterval(()=>{ k++; body.textContent=txt.slice(0,k); if(k>=txt.length) typing.finish(); },speed); };
+  if(it.t==='S'){ busy=true; const my=tok; const d=el('span','dots'); d.innerHTML='<i></i><i></i><i></i>'; body.append(d);
+    setTimeout(()=>{ if(my!==tok) return; body.textContent=''; type(); },800); }
+  else type();
+}
+
+function waitScene(){
+  if(inst){ const t=el('div','timer over'); t.append(el('small','','응답 대기')); t.append(el('span','','7.4초')); box.append(t); ['0.8초가 지났다.','관측소는 대답하지 않았다.\n나도 대답하지 않았다.','3,602일 만에 처음으로\n0.8초 안에 아무도 말하지 않았다.'].forEach(x=>box.append(el('p','p',x))); return; }
+  busy=true; hint.style.opacity=0;
+  const t=el('div','timer'); t.append(el('small','','응답 대기')); const v=el('span','','0.0초'); t.append(v); box.append(t);
+  const my=tok; const start=performance.now(); const msgs=[[0.8,'0.8초가 지났다.'],[2.6,'관측소는 대답하지 않았다.\n나도 대답하지 않았다.'],[5.2,'3,602일 만에 처음으로\n0.8초 안에 아무도 말하지 않았다.']];
+  let shown=0;
+  const iv=setInterval(()=>{ if(my!==tok){ clearInterval(iv); return; } const sec=(performance.now()-start)/1000; v.textContent=sec.toFixed(1)+'초';
+    if(sec>0.8) t.classList.add('over');
+    if(shown<msgs.length && sec>=msgs[shown][0]){ box.append(el('p','p',msgs[shown][1])); tick(); shown++; }
+    if(sec>=7.4){ clearInterval(iv); busy=false; hint.style.opacity=1; }
+  },50);
+}
+
+function holdScene(){
+  if(inst){ const q=el('div','qbox'); q.append(el('span','t','관측소로 보낼 질문')); q.append(document.createTextNode('그쪽에 사람이 있습니까?')); const log=el('div','holds'); ['제3,520일','제3,521일','제3,527일'].forEach(d=>{ const l=el('div',''); l.append(document.createTextNode(d+' · ')); l.append(el('b','','질문 보류')); log.append(l); }); box.append(q,log); return; }
+  busy=true; hint.style.opacity=0;
+  const w=el('div','hold'); const q=el('div','qbox'); q.append(el('span','t','관측소로 보낼 질문')); q.append(document.createTextNode('그쪽에 사람이 있습니까?'));
+  const btn=el('button','send','보내기'); btn.type='button'; const log=el('div','holds');
+  w.append(q,btn,log); box.append(w);
+  const days=['제3,520일','제3,521일','제3,527일']; let n=0;
+  btn.addEventListener('click',e=>{ e.stopPropagation(); if(n>=3) return;
+    btn.disabled=true; btn.textContent='전송 대기…'; beep(440,0.12,0.04);
+    const my=tok; setTimeout(()=>{ if(my!==tok) return; const line=el('div',''); line.append(document.createTextNode(days[n]+' · ')); line.append(el('b','','질문 보류')); log.append(line); beep(220,0.3,0.05,'triangle'); n++;
+      if(n<3){ btn.disabled=false; btn.textContent='보내기'; head.querySelector('.r').textContent=days[n]; }
+      else { btn.textContent='보내지 않음'; busy=false; hint.style.opacity=1; }
+    },900);
+  });
+}
+
+function runWave(s){
+  setBg(null); shade.className='sh-black'; setHead(s.head); busy=true; hint.style.opacity=0; ambTo(0,0.4);
+  const c=$('wave'); c.style.display='block'; const W=c.width=app.clientWidth*2, H=c.height=app.clientHeight*2; const x=c.getContext('2d');
+  chirps(4.1); const t0=performance.now(); const my=tok;
+  const draw=()=>{ if(my!==tok){ c.style.display='none'; return; } const t=(performance.now()-t0)/1000; x.clearRect(0,0,W,H);
+    for(let r=0;r<6;r++){ const col=r%2?'#f5c86a':'#8fb8ff'; const y=H*(0.2+r*0.12); x.fillStyle=col;
+      for(let k=0;k<52;k++){ const v=Math.abs(Math.sin(k*0.9+t*(9+r*2.3)+r)*Math.cos(k*0.37-t*6+r*1.7)); const h=8+v*H*0.07; x.globalAlpha=0.35+v*0.65; x.fillRect(W*0.08+k*(W*0.84/52),y-h/2,W*0.84/52*0.55,h); } }
+    x.globalAlpha=1;
+    if(t<4.1) requestAnimationFrame(draw);
+    else { x.clearRect(0,0,W,H); c.style.display='none'; box.className='center';
+      box.append(el('p','m','23:41:12 ─ 23:41:16')); box.append(el('p','p','이 구간은 인간의 언어로\n기록할 수 없음.')); tick(); busy=false; hint.style.opacity=1; ii=99; }
+  };
+  S[si].items=[]; requestAnimationFrame(draw);
+}
+
+function back(){
+  if(typing){ typing.finish(); }
+  let i=si-1; while(i>=0 && S[i].wave) i--;
+  if(i<0){ tok++; si=-1; $('back').style.display='none'; box.innerHTML=''; setBg('s1'); shade.className='sh-none'; setHead(null); hint.style.opacity=0; $('back').style.display='none'; $('snd').style.display='none'; $('start').style.display='flex'; return; }
+  scene(i,true);
+}
+function showEnd(){
+  setBg('s9'); shade.className='sh-none'; setHead(['운영 일지 · 리브로','방문자 2명']); box.innerHTML=''; hint.style.opacity=0; ambTo(0,4);
+  const e=$('end'); e.style.display='flex'; busy=true;
+}
+
+function tip(btn,msg){ const r=btn.getBoundingClientRect(), a=app.getBoundingClientRect(); const t=el('div','tip',msg); app.append(t);
+  t.style.left=(r.left-a.left+r.width/2-t.offsetWidth/2)+'px'; t.style.top=(r.top-a.top-t.offsetHeight-8)+'px'; setTimeout(()=>t.remove(),2000); }
+
+app.addEventListener('click',e=>{
+  if(e.target.closest('button,a')) return;
+  if(si<0) return;
+  if(Date.now()-swiped<400) return;
+  if(typing){ typing.finish(); return; }
+  if(busy) return;
+  next();
+});
+$('go').addEventListener('click',()=>{ initAudio(); if(ac&&ac.resume) ac.resume(); $('start').style.display='none'; $('snd').style.display='block'; scene(0); });
+$('again').addEventListener('click',()=>{ $('end').style.display='none'; S.forEach(s=>{ if(s.wave) s.items=null; }); si=-1; $('back').style.display='none'; box.innerHTML=''; setBg('s1'); shade.className='sh-none'; setHead(null); hint.style.opacity=0; $('snd').style.display='none'; $('start').style.display='flex'; });
+const SHARE_TXT=()=>'[0.8초] 마지막 도서관 운영 일지\n#루미오락실 #영점팔초 #AI\n'+'https://lumimori38.github.io/point-eight/';
+$('share').addEventListener('click',()=>{ $('tw').href='https://x.com/intent/post?text='+encodeURIComponent(SHARE_TXT()); $('sheet').style.display='flex'; });
+$('close').addEventListener('click',()=>{ $('sheet').style.display='none'; });
+$('sheet').addEventListener('click',e=>{ if(e.target.id==='sheet') $('sheet').style.display='none'; });
+$('copy').addEventListener('click',()=>{ const btn=$('copy'); const txt=SHARE_TXT();
+  const ok=()=>{ btn.textContent='복사 완료!'; tip(btn,'링크가 복사됐어요!'); setTimeout(()=>btn.textContent='링크 복사하기',1500); };
+  const fail=()=>{ const m=$('manual'); m.value=txt; m.style.display='block'; $('man').style.display='block'; m.focus(); m.select(); };
+  const legacy=()=>{ const t=document.createElement('textarea'); t.value=txt; t.setAttribute('readonly',''); t.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px'; document.body.append(t); t.focus(); t.select(); t.setSelectionRange(0,txt.length); let r=false; try{ r=document.execCommand('copy'); }catch(_){} t.remove(); r?ok():fail(); };
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(ok,legacy); } else legacy(); });
+$('close').addEventListener('click',()=>{ $('manual').style.display='none'; $('man').style.display='none'; });
+$('back').addEventListener('click',e=>{ e.stopPropagation(); back(); });
+let tx=null,ty=0; app.addEventListener('touchstart',e=>{ tx=e.touches[0].clientX; ty=e.touches[0].clientY; },{passive:true});
+app.addEventListener('touchend',e=>{ if(tx==null||si<0||$('end').style.display==='flex') return; const dx=e.changedTouches[0].clientX-tx, dy=Math.abs(e.changedTouches[0].clientY-ty); tx=null; if(dx>70&&dy<50){ swiped=Date.now(); back(); } },{passive:true});
+let swiped=0;
+$('snd').addEventListener('click',e=>{ e.stopPropagation(); soundOn=!soundOn; $('snd').textContent=soundOn?'소리 ON':'소리 OFF'; ambTo(soundOn?0.9:0,0.5); });
+
+setBg('s1'); shade.className='sh-none'; setHead(null); hint.style.opacity=0; $('start').style.display='flex';
+}
+</script>
+</body>
+</html>
